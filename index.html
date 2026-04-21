@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management Website</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Simple Library Project</p>
+          <h1>Library Management Website</h1>
+          <p class="hero-text">Search, issue, return, and track fines in one place.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box minimal-search">
+            <input id="search-input" type="text" placeholder="Search books by title, author, or category" />
+            <button id="search-button">Search</button>
+          </div>
+          <div class="hero-badge">
+            <span id="book-count">0</span>
+            <small>Books Available</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid-layout">
+        <div class="panel">
+          <div class="section-heading compact-heading">
+            <div>
+              <h2>Display Books</h2>
+              <p>Includes a larger electronics collection inspired by college library shelves.</p>
+            </div>
+          </div>
+          <div id="books-list" class="books-list"></div>
+        </div>
+
+        <div class="side-column">
+          <section class="panel">
+            <h2>Issue Book</h2>
+            <form id="issue-form" class="form-card">
+              <label for="book-select">Choose Book</label>
+              <select id="book-select" required></select>
+
+              <label for="user-name">User Name</label>
+              <input id="user-name" type="text" placeholder="Enter user name" required />
+
+              <button type="submit">Issue Book</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Return Book</h2>
+            <form id="return-form" class="form-card">
+              <label for="issue-select">Issued Record</label>
+              <select id="issue-select" required></select>
+
+              <button type="submit">Return Book</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Issued Books</h2>
+            <p>Late returns automatically show a fine.</p>
+          </div>
+          <button id="refresh-button" class="secondary-button">Refresh</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+              </tr>
+            </thead>
+            <tbody id="issues-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div id="message-box" class="message-box hidden"></div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

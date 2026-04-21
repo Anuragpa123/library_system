@@ -1,0 +1,9 @@
+{
+  "name": "library-management-website",
+  "version": "1.0.0",
+  "description": "Simple library management website with HTML, CSS, JavaScript, Node.js, and SQLite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
